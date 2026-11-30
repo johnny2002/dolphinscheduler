@@ -43,13 +43,13 @@ export function useDynamic(model: { [field: string]: any }): IJsonItem[] {
     {
       type: 'custom-parameters',
       field: 'listParameters',
-      name: t('project.node.params_value'),
+      name: t('project.node.params_dynamic'),
       span: 24,
       children: [
         {
           type: 'input',
           field: 'name',
-          span: 8,
+          span: 6,
           props: {
             placeholder: t('project.node.dynamic_name_tips'),
             maxLength: 256
@@ -75,10 +75,11 @@ export function useDynamic(model: { [field: string]: any }): IJsonItem[] {
         {
           type: 'input',
           field: 'value',
-          span: 8,
+          span: 12,
           props: {
-            placeholder: t('project.node.dynamic_value_tips'),
-            maxLength: 256
+            placeholder: t('project.node.dynamic_value_ph'),
+            maxLength: 256,
+
           },
           validate: {
             trigger: ['input', 'blur'],
@@ -93,7 +94,7 @@ export function useDynamic(model: { [field: string]: any }): IJsonItem[] {
         {
           type: 'input',
           field: 'separator',
-          span: 4,
+          span: 2,
           props: {
             placeholder: t('project.node.dynamic_separator_tips'),
             maxLength: 256
@@ -114,7 +115,11 @@ export function useDynamic(model: { [field: string]: any }): IJsonItem[] {
       type: 'input',
       field: 'filterCondition',
       span: 24,
-      name: t('project.node.filter_condition')
+      name: t('project.node.filter_condition'),
+      props: {
+        placeholder: t('project.node.dynamic_filter_tips'),
+        maxLength: 256
+      }
     }
   ]
 }
