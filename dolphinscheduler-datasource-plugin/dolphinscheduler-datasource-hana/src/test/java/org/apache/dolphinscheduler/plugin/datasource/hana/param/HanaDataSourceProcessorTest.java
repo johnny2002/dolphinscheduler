@@ -42,8 +42,7 @@ class HanaDataSourceProcessorTest {
         HanaDataSourceParamDTO mysqlDatasourceParamDTO = new HanaDataSourceParamDTO();
         mysqlDatasourceParamDTO.setUserName("root");
         mysqlDatasourceParamDTO.setPassword("123456");
-        mysqlDatasourceParamDTO.setHost("localhost");
-        mysqlDatasourceParamDTO.setPort(30015);
+        mysqlDatasourceParamDTO.setHost("localhost:30015");
         mysqlDatasourceParamDTO.setDatabase("default");
         mysqlDatasourceParamDTO.setOther(props);
         try (MockedStatic<PasswordUtils> mockedPasswordUtils = Mockito.mockStatic(PasswordUtils.class)) {

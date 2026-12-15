@@ -41,8 +41,7 @@ public class PrestoDataSourceProcessorTest {
         Map<String, String> props = new HashMap<>();
         props.put("serverTimezone", "utc");
         PrestoDataSourceParamDTO prestoDatasourceParamDTO = new PrestoDataSourceParamDTO();
-        prestoDatasourceParamDTO.setHost("localhost");
-        prestoDatasourceParamDTO.setPort(1234);
+        prestoDatasourceParamDTO.setHost("localhost:1234");
         prestoDatasourceParamDTO.setDatabase("default");
         prestoDatasourceParamDTO.setUserName("root");
         prestoDatasourceParamDTO.setPassword("123456");

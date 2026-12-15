@@ -59,11 +59,6 @@ public class DorisDataSourceProcessor extends AbstractDataSourceProcessor {
         String[] hostSeperator = address.split(Constants.DOUBLE_SLASH);
         String[] hostPortArrays = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
 
-        dorisDataSourceParamDTO.setPort(Integer.parseInt(hostPortArrays[0].split(Constants.COLON)[1]));
-
-        for (int i = 0; i < hostPortArrays.length; i++) {
-            hostPortArrays[i] = hostPortArrays[i].split(Constants.COLON)[0];
-        }
         dorisDataSourceParamDTO.setHost(String.join(",", hostPortArrays));
 
         return dorisDataSourceParamDTO;
@@ -72,13 +67,9 @@ public class DorisDataSourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public ConnectionParam createConnectionParams(BaseDataSourceParamDTO datasourceParam) {
         DorisDataSourceParamDTO mysqlDatasourceParam = (DorisDataSourceParamDTO) datasourceParam;
-        String[] hosts = datasourceParam.getHost().split(Constants.COMMA);
 
-        for (int i = 0; i < hosts.length; i++) {
-            hosts[i] = String.format(Constants.FORMAT_S_S_COLON, hosts[i], mysqlDatasourceParam.getPort());
-        }
-
-        String address = String.format("%s%s", DataSourceConstants.JDBC_MYSQL_LOADBALANCE, String.join(",", hosts));
+        String address = String.format("%s%s", DataSourceConstants.JDBC_MYSQL_LOADBALANCE,
+                mysqlDatasourceParam.getHost());
         String jdbcUrl = String.format(Constants.FORMAT_S_S, address, mysqlDatasourceParam.getDatabase());
 
         DorisConnectionParam mysqlConnectionParam = new DorisConnectionParam();

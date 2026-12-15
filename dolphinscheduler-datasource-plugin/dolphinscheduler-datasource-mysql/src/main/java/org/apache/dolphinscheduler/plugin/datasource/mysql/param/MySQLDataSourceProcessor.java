@@ -71,9 +71,8 @@ public class MySQLDataSourceProcessor extends AbstractDataSourceProcessor {
 
         String address = connectionParams.getAddress();
         String[] hostSeperator = address.split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
-        mysqlDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
-        mysqlDatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
+        String hostPortArray = hostSeperator[hostSeperator.length - 1];
+        mysqlDatasourceParamDTO.setHost(hostPortArray);
 
         return mysqlDatasourceParamDTO;
     }
@@ -81,8 +80,7 @@ public class MySQLDataSourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO dataSourceParam) {
         MySQLDataSourceParamDTO mysqlDatasourceParam = (MySQLDataSourceParamDTO) dataSourceParam;
-        String address = String.format("%s%s:%s", DataSourceConstants.JDBC_MYSQL, mysqlDatasourceParam.getHost(),
-                mysqlDatasourceParam.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_MYSQL, mysqlDatasourceParam.getHost());
         String jdbcUrl = String.format("%s/%s", address, mysqlDatasourceParam.getDatabase());
 
         MySQLConnectionParam mysqlConnectionParam = new MySQLConnectionParam();

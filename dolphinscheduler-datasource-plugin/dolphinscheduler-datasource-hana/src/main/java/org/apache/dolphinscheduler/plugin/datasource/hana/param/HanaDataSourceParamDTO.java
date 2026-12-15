@@ -28,7 +28,7 @@ public class HanaDataSourceParamDTO extends BaseDataSourceParamDTO {
                 + "name='" + name + '\''
                 + ", note='" + note + '\''
                 + ", host='" + host + '\''
-                + ", port=" + port
+                
                 + ", database='" + database + '\''
                 + ", userName='" + userName + '\''
                 + ", password='" + password + '\''

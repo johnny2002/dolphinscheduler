@@ -35,7 +35,6 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -62,29 +61,18 @@ public class SparkDataSourceProcessor extends AbstractDataSourceProcessor {
         sparkDatasourceParamDTO.setLoginUserKeytabPath(connectionParams.getLoginUserKeytabPath());
         sparkDatasourceParamDTO.setLoginUserKeytabUsername(connectionParams.getLoginUserKeytabUsername());
 
-        StringBuilder hosts = new StringBuilder();
         String[] tmpArray = connectionParams.getAddress().split(Constants.DOUBLE_SLASH);
         String[] hostPortArray = tmpArray[tmpArray.length - 1].split(Constants.COMMA);
-        Arrays.stream(hostPortArray)
-                .forEach(hostPort -> hosts.append(hostPort.split(Constants.COLON)[0]).append(Constants.COMMA));
-        hosts.deleteCharAt(hosts.length() - 1);
 
-        sparkDatasourceParamDTO.setHost(hosts.toString());
-        sparkDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
+        sparkDatasourceParamDTO.setHost(String.join(Constants.COMMA, hostPortArray));
 
         return sparkDatasourceParamDTO;
     }
 
     @Override
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO dataSourceParam) {
-        StringBuilder address = new StringBuilder();
         SparkDataSourceParamDTO sparkDatasourceParam = (SparkDataSourceParamDTO) dataSourceParam;
-        address.append(DataSourceConstants.JDBC_HIVE_2);
-        for (String zkHost : sparkDatasourceParam.getHost().split(",")) {
-            address.append(String.format("%s:%s,", zkHost, sparkDatasourceParam.getPort()));
-        }
-        address.deleteCharAt(address.length() - 1);
-
+        String address = DataSourceConstants.JDBC_HIVE_2 + sparkDatasourceParam.getHost();
         String jdbcUrl = address + "/" + sparkDatasourceParam.getDatabase();
 
         SparkConnectionParam sparkConnectionParam = new SparkConnectionParam();

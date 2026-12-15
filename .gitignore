@@ -1,4 +1,5 @@
 .git
+.github
 .svn
 .hg
 .zip
@@ -6,6 +7,8 @@
 .DS_Store
 .target
 .idea/
+comment-on-issue/
+translate-on-issue/
 !.idea/icon.png
 .run/
 target/

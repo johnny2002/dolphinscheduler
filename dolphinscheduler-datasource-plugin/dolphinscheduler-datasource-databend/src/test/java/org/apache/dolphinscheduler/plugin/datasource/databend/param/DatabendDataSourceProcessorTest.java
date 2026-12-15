@@ -43,7 +43,7 @@ public class DatabendDataSourceProcessorTest {
     @Test
     public void testCheckDatasourceParam() {
         DatabendDataSourceParamDTO databendDataSourceParamDTO = new DatabendDataSourceParamDTO();
-        databendDataSourceParamDTO.setHost("localhost");
+        databendDataSourceParamDTO.setHost("localhost:8000");
         databendDataSourceParamDTO.setDatabase("default");
         Map<String, String> other = new HashMap<>();
         other.put("ssl", "true");
@@ -55,10 +55,9 @@ public class DatabendDataSourceProcessorTest {
     @Test
     public void testBuildConnectionParams() {
         DatabendDataSourceParamDTO databendDataSourceParamDTO = new DatabendDataSourceParamDTO();
-        databendDataSourceParamDTO.setHost("localhost");
+        databendDataSourceParamDTO.setHost("localhost:8000");
         databendDataSourceParamDTO.setDatabase("default");
         databendDataSourceParamDTO.setUserName("root");
-        databendDataSourceParamDTO.setPort(8000);
         databendDataSourceParamDTO.setPassword("123456");
 
         try (
@@ -76,10 +75,9 @@ public class DatabendDataSourceProcessorTest {
     @Test
     public void testBuildConnectionParams2() {
         DatabendDataSourceParamDTO databendDataSourceParamDTO = new DatabendDataSourceParamDTO();
-        databendDataSourceParamDTO.setHost("127.0.0.1");
+        databendDataSourceParamDTO.setHost("127.0.0.1:8000");
         databendDataSourceParamDTO.setDatabase("databend");
         databendDataSourceParamDTO.setUserName("root");
-        databendDataSourceParamDTO.setPort(8000);
         databendDataSourceParamDTO.setPassword("databend");
         ConnectionParam connectionParam =
                 DataSourceUtils.buildConnectionParams(DbType.DATABEND,
@@ -92,8 +90,7 @@ public class DatabendDataSourceProcessorTest {
         Map<String, String> props = new HashMap<>();
         props.put("ssl", "true");
         DatabendDataSourceParamDTO databendDataSourceParamDTO = new DatabendDataSourceParamDTO();
-        databendDataSourceParamDTO.setHost("localhost");
-        databendDataSourceParamDTO.setPort(8000);
+        databendDataSourceParamDTO.setHost("localhost:8000");
         databendDataSourceParamDTO.setUserName("root");
         databendDataSourceParamDTO.setDatabase("root");
         databendDataSourceParamDTO.setOther(props);
@@ -127,8 +124,7 @@ public class DatabendDataSourceProcessorTest {
         DatabendDataSourceParamDTO databendDataSourceParamDTO = (DatabendDataSourceParamDTO) databendDataSourceProcessor
                 .createDatasourceParamDTO(connectionParam);
         Assertions.assertEquals("root", databendDataSourceParamDTO.getUserName());
-        Assertions.assertEquals("localhost", databendDataSourceParamDTO.getHost());
-        Assertions.assertEquals(8000, databendDataSourceParamDTO.getPort());
+        Assertions.assertEquals("localhost:8000", databendDataSourceParamDTO.getHost());
     }
 
     @Test
@@ -169,10 +165,9 @@ public class DatabendDataSourceProcessorTest {
     @Test
     public void testBuildString() {
         DatabendDataSourceParamDTO databendDataSourceParamDTO = new DatabendDataSourceParamDTO();
-        databendDataSourceParamDTO.setHost("localhost");
+        databendDataSourceParamDTO.setHost("localhost:8000");
         databendDataSourceParamDTO.setDatabase("default");
         databendDataSourceParamDTO.setUserName("root");
-        databendDataSourceParamDTO.setPort(8000);
         databendDataSourceParamDTO.setPassword("root");
         Assertions.assertNotNull(databendDataSourceParamDTO.toString());
     }

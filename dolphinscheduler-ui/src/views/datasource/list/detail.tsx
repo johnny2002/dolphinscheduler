@@ -29,14 +29,13 @@ import {
   NFormItem,
   NSelect,
   NInput,
-  NInputNumber,
   NRadioGroup,
   NRadio,
   NSpace
 } from 'naive-ui'
 import Modal from '@/components/modal'
 import { useI18n } from 'vue-i18n'
-import { useForm, datasourceType } from './use-form'
+import { useForm } from './use-form'
 import { useDetail } from './use-detail'
 import type { IDataBase } from './types'
 import styles from './index.module.scss'
@@ -65,7 +64,6 @@ const DetailModal = defineComponent({
     const {
       state,
       changeType,
-      changePort,
       resetFieldsValue,
       setFieldsValue,
       getFieldsValue
@@ -94,7 +92,6 @@ const DetailModal = defineComponent({
     }
 
     const onChangeType = changeType
-    const onChangePort = changePort
 
     const trim = getCurrentInstance()?.appContext.config.globalProperties.trim
 
@@ -110,10 +107,7 @@ const DetailModal = defineComponent({
           props.selectType === 'HIVE' ? 'HIVE/IMPALA' : props.selectType
         props.show &&
           state.detailForm.type &&
-          (await changeType(
-            state.detailForm.type as IDataBase,
-            datasourceType[state.detailForm.type as IDataBase]
-          ))
+          (await changeType(state.detailForm.type as IDataBase))
         props.show && props.id && setFieldsValue(await queryById(props.id))
       }
     )
@@ -125,10 +119,7 @@ const DetailModal = defineComponent({
         state.detailForm.label =
           props.selectType === 'HIVE' ? 'HIVE/IMPALA' : props.selectType
         state.detailForm.type &&
-          (await changeType(
-            state.detailForm.type as IDataBase,
-            datasourceType[state.detailForm.type as IDataBase]
-          ))
+          (await changeType(state.detailForm.type as IDataBase))
       }
     )
 
@@ -137,7 +128,6 @@ const DetailModal = defineComponent({
       ...toRefs(state),
       ...toRefs(status),
       onChangeType,
-      onChangePort,
       onSubmit,
       onTest,
       onCancel,
@@ -154,7 +144,6 @@ const DetailModal = defineComponent({
       rules,
       requiredDataBase,
       showHost,
-      showPort,
       showRestEndpoint,
       showAwsRegion,
       showCompatibleMode,
@@ -173,7 +162,6 @@ const DetailModal = defineComponent({
       loading,
       saving,
       testing,
-      onChangePort,
       onCancel,
       onTest,
       onSubmit,
@@ -270,23 +258,6 @@ const DetailModal = defineComponent({
                     type='text'
                     maxlength={255}
                     placeholder={t('datasource.zeppelin_rest_endpoint_tips')}
-                  />
-                </NFormItem>
-                <NFormItem
-                  v-show={showPort}
-                  label={t('datasource.port')}
-                  path='port'
-                  show-require-mark={
-                    !(showMode && detailForm.mode === 'IAM-accessKey')
-                  }
-                >
-                  <NInputNumber
-                    class='input-port'
-                    v-model={[detailForm.port, 'value']}
-                    show-button={false}
-                    placeholder={t('datasource.port_tips')}
-                    on-blur={onChangePort}
-                    style={{ width: '100%' }}
                   />
                 </NFormItem>
                 <NFormItem

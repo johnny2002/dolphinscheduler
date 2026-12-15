@@ -26,7 +26,7 @@ public class ClickHouseDataSourceParamDTO extends BaseDataSourceParamDTO {
     public String toString() {
         return "ClickHouseDataSourceParamDTO{"
                 + "host='" + host + '\''
-                + ", port=" + port
+                
                 + ", database='" + database + '\''
                 + ", userName='" + userName + '\''
                 + ", password='" + password + '\''

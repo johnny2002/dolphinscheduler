@@ -63,14 +63,8 @@ public class HiveDataSourceProcessor extends AbstractDataSourceProcessor {
         hiveDataSourceParamDTO.setJavaSecurityKrb5Conf(hiveConnectionParam.getJavaSecurityKrb5Conf());
 
         String[] tmpArray = hiveConnectionParam.getAddress().split(Constants.DOUBLE_SLASH);
-        StringBuilder hosts = new StringBuilder();
         String[] hostPortArray = tmpArray[tmpArray.length - 1].split(Constants.COMMA);
-        for (String hostPort : hostPortArray) {
-            hosts.append(hostPort.split(Constants.COLON)[0]).append(Constants.COMMA);
-        }
-        hosts.deleteCharAt(hosts.length() - 1);
-        hiveDataSourceParamDTO.setHost(hosts.toString());
-        hiveDataSourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
+        hiveDataSourceParamDTO.setHost(String.join(Constants.COMMA, hostPortArray));
 
         return hiveDataSourceParamDTO;
     }
@@ -78,17 +72,12 @@ public class HiveDataSourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO datasourceParam) {
         HiveDataSourceParamDTO hiveParam = (HiveDataSourceParamDTO) datasourceParam;
-        StringBuilder address = new StringBuilder();
-        address.append(DataSourceConstants.JDBC_HIVE_2);
-        for (String zkHost : hiveParam.getHost().split(",")) {
-            address.append(String.format("%s:%s,", zkHost, hiveParam.getPort()));
-        }
-        address.deleteCharAt(address.length() - 1);
-        String jdbcUrl = address.toString() + "/" + hiveParam.getDatabase();
+        String address = DataSourceConstants.JDBC_HIVE_2 + hiveParam.getHost();
+        String jdbcUrl = address + "/" + hiveParam.getDatabase();
 
         HiveConnectionParam hiveConnectionParam = new HiveConnectionParam();
         hiveConnectionParam.setDatabase(hiveParam.getDatabase());
-        hiveConnectionParam.setAddress(address.toString());
+        hiveConnectionParam.setAddress(address);
         hiveConnectionParam.setJdbcUrl(jdbcUrl);
         hiveConnectionParam.setUser(hiveParam.getUserName());
         hiveConnectionParam.setPassword(PasswordUtils.encodePassword(hiveParam.getPassword()));

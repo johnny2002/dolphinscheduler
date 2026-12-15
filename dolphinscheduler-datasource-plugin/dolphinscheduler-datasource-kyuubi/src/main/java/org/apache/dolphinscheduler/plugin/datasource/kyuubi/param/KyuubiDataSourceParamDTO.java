@@ -26,7 +26,7 @@ public class KyuubiDataSourceParamDTO extends BaseDataSourceParamDTO {
     public String toString() {
         return "KyuubiDataSourceParamDTO{"
                 + "host='" + host + '\''
-                + ", port=" + port
+                
                 + ", database='" + database + '\''
                 + ", userName='" + userName + '\''
                 + ", password='" + password + '\''

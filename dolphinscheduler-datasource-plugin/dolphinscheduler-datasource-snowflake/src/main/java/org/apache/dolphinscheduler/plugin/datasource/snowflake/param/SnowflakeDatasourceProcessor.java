@@ -51,15 +51,9 @@ public class SnowflakeDatasourceProcessor extends AbstractDataSourceProcessor {
         SnowflakeConnectionParam snowFlakeConnectionParam =
                 (SnowflakeConnectionParam) createConnectionParams(connectionJson);
         String[] tmpArray = snowFlakeConnectionParam.getAddress().split(Constants.DOUBLE_SLASH);
-        StringBuilder hosts = new StringBuilder();
         String[] hostPortArray = tmpArray[tmpArray.length - 1].split(Constants.COMMA);
-        for (String hostPort : hostPortArray) {
-            hosts.append(hostPort.split(Constants.COLON)[0]).append(Constants.COMMA);
-        }
-        hosts.deleteCharAt(hosts.length() - 1);
         SnowflakeDatasourceParamDTO snowflakeDatasourceParamDTO = new SnowflakeDatasourceParamDTO();
-        snowflakeDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
-        snowflakeDatasourceParamDTO.setHost(hosts.toString());
+        snowflakeDatasourceParamDTO.setHost(String.join(Constants.COMMA, hostPortArray));
         snowflakeDatasourceParamDTO.setDatabase(snowFlakeConnectionParam.getDatabase());
         snowflakeDatasourceParamDTO.setUserName(snowFlakeConnectionParam.getUser());
         snowflakeDatasourceParamDTO.setOther(snowFlakeConnectionParam.getOther());
@@ -70,18 +64,13 @@ public class SnowflakeDatasourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO datasourceParam) {
         SnowflakeDatasourceParamDTO snowflakeParam = (SnowflakeDatasourceParamDTO) datasourceParam;
-        StringBuilder address = new StringBuilder();
-        address.append(DataSourceConstants.JDBC_SNOWFLAKE);
-        for (String zkHost : datasourceParam.getHost().split(",")) {
-            address.append(String.format("%s:%s,", zkHost, datasourceParam.getPort()));
-        }
-        address.deleteCharAt(address.length() - 1);
-        String jdbcUrl = address.toString() + "/" + datasourceParam.getDatabase();
+        String address = DataSourceConstants.JDBC_SNOWFLAKE + datasourceParam.getHost();
+        String jdbcUrl = address + "/" + datasourceParam.getDatabase();
         SnowflakeConnectionParam snowFlakeConnectionParam = new SnowflakeConnectionParam();
         snowFlakeConnectionParam.setUser(snowflakeParam.getUserName());
         snowFlakeConnectionParam.setPassword(PasswordUtils.encodePassword(snowflakeParam.getPassword()));
         snowFlakeConnectionParam.setOther(snowflakeParam.getOther());
-        snowFlakeConnectionParam.setAddress(address.toString());
+        snowFlakeConnectionParam.setAddress(address);
         snowFlakeConnectionParam.setJdbcUrl(jdbcUrl);
         snowFlakeConnectionParam.setDriverClassName(getDatasourceDriver());
         snowFlakeConnectionParam.setValidationQuery(getValidationQuery());

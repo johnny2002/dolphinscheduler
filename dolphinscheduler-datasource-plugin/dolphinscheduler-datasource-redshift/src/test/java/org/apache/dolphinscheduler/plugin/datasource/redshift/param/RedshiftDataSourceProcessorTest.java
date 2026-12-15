@@ -43,8 +43,7 @@ public class RedshiftDataSourceProcessorTest {
         Map<String, String> props = new HashMap<>();
         props.put("serverTimezone", "utc");
         RedshiftDataSourceParamDTO redshiftDatasourceParamDTO = new RedshiftDataSourceParamDTO();
-        redshiftDatasourceParamDTO.setHost("localhost");
-        redshiftDatasourceParamDTO.setPort(5439);
+        redshiftDatasourceParamDTO.setHost("localhost:5439");
         redshiftDatasourceParamDTO.setDatabase("dev");
         redshiftDatasourceParamDTO.setUserName("awsuser");
         redshiftDatasourceParamDTO.setPassword("123456");

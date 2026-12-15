@@ -37,8 +37,6 @@ public abstract class BaseDataSourceParamDTO implements Serializable {
 
     protected String host;
 
-    protected Integer port;
-
     protected String database;
 
     protected String userName;
@@ -79,20 +77,12 @@ public abstract class BaseDataSourceParamDTO implements Serializable {
         this.host = host;
     }
 
-    public Integer getPort() {
-        return port;
-    }
-
-    public void setPort(Integer port) {
-        this.port = port;
-    }
-
     /**
-     * extract the host and port from the address,
-     * then set it
+     * extract the host:port segment(s) from the address and store it into {@link #host}.
+     * The port is kept together with each host, e.g. 'h1:3306,h2:3306'.
      * @param address address like 'jdbc:mysql://host:port' or 'jdbc:hive2://zk1:port,zk2:port,zk3:port'
      */
-    public void setHostAndPortByAddress(String address) {
+    public void setHostByAddress(String address) {
         if (address == null) {
             throw new IllegalArgumentException("address is null.");
         }
@@ -104,20 +94,18 @@ public abstract class BaseDataSourceParamDTO implements Serializable {
         String hostPortString = slashIndex == -1 ? address.substring(doubleSlashIndex + 2)
                 : address.substring(doubleSlashIndex + 2, slashIndex);
 
-        ArrayList<String> hosts = new ArrayList<>();
-        String portString = null;
+        ArrayList<String> hostPorts = new ArrayList<>();
         for (String hostPort : hostPortString.split(Constants.COMMA)) {
-            String[] parts = hostPort.split(Constants.COLON);
-            hosts.add(parts[0]);
-            if (portString == null && parts.length > 1)
-                portString = parts[1];
+            if (hostPort.split(Constants.COLON).length < 2) {
+                throw new IllegalArgumentException(String.format("host:port '%s' illegal.", hostPortString));
+            }
+            hostPorts.add(hostPort);
         }
-        if (hosts.size() == 0 || portString == null) {
+        if (hostPorts.isEmpty()) {
             throw new IllegalArgumentException(String.format("host:port '%s' illegal.", hostPortString));
         }
 
-        this.host = String.join(Constants.COMMA, hosts);
-        this.port = Integer.parseInt(portString);
+        this.host = String.join(Constants.COMMA, hostPorts);
     }
 
     public String getDatabase() {

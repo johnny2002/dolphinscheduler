@@ -124,8 +124,7 @@ public class DataSourceServiceTest {
         PostgreSQLDataSourceParamDTO postgreSqlDatasourceParam = new PostgreSQLDataSourceParamDTO();
         postgreSqlDatasourceParam.setDatabase(dataSourceName);
         postgreSqlDatasourceParam.setNote(dataSourceDesc);
-        postgreSqlDatasourceParam.setHost("172.16.133.200");
-        postgreSqlDatasourceParam.setPort(5432);
+        postgreSqlDatasourceParam.setHost("172.16.133.200:5432");
         postgreSqlDatasourceParam.setDatabase("dolphinscheduler");
         postgreSqlDatasourceParam.setUserName("postgres");
         postgreSqlDatasourceParam.setPassword("");
@@ -182,8 +181,7 @@ public class DataSourceServiceTest {
         postgreSqlDatasourceParam.setId(dataSourceId);
         postgreSqlDatasourceParam.setDatabase(dataSourceName);
         postgreSqlDatasourceParam.setNote(dataSourceDesc);
-        postgreSqlDatasourceParam.setHost("172.16.133.200");
-        postgreSqlDatasourceParam.setPort(5432);
+        postgreSqlDatasourceParam.setHost("172.16.133.200:5432");
         postgreSqlDatasourceParam.setDatabase("dolphinscheduler");
         postgreSqlDatasourceParam.setUserName("postgres");
         postgreSqlDatasourceParam.setPassword("");
@@ -471,8 +469,7 @@ public class DataSourceServiceTest {
     @Test
     public void buildParameter() {
         OracleDataSourceParamDTO oracleDatasourceParamDTO = new OracleDataSourceParamDTO();
-        oracleDatasourceParamDTO.setHost("192.168.9.1");
-        oracleDatasourceParamDTO.setPort(1521);
+        oracleDatasourceParamDTO.setHost("192.168.9.1:1521");
         oracleDatasourceParamDTO.setDatabase("im");
         oracleDatasourceParamDTO.setUserName("test");
         oracleDatasourceParamDTO.setPassword("test");
@@ -487,8 +484,7 @@ public class DataSourceServiceTest {
         try (MockedStatic<CommonUtils> mockedStaticCommonUtils = Mockito.mockStatic(CommonUtils.class)) {
             mockedStaticCommonUtils.when(CommonUtils::getKerberosStartupState).thenReturn(true);
             HiveDataSourceParamDTO hiveDataSourceParamDTO = new HiveDataSourceParamDTO();
-            hiveDataSourceParamDTO.setHost("192.168.9.1");
-            hiveDataSourceParamDTO.setPort(10000);
+            hiveDataSourceParamDTO.setHost("192.168.9.1:10000");
             hiveDataSourceParamDTO.setDatabase("im");
             hiveDataSourceParamDTO.setPrincipal("hive/hdfs-mycluster@ESZ.COM");
             hiveDataSourceParamDTO.setUserName("test");
@@ -518,8 +514,7 @@ public class DataSourceServiceTest {
             other.put("allowUrlInLocalInfile", "true");
             other.put("useSSL", "true");
             MySQLDataSourceParamDTO mysqlDatasourceParamDTO = new MySQLDataSourceParamDTO();
-            mysqlDatasourceParamDTO.setHost("192.168.9.1");
-            mysqlDatasourceParamDTO.setPort(1521);
+            mysqlDatasourceParamDTO.setHost("192.168.9.1:1521");
             mysqlDatasourceParamDTO.setDatabase("im");
             mysqlDatasourceParamDTO.setUserName("test");
             mysqlDatasourceParamDTO.setPassword("123456");
@@ -535,8 +530,7 @@ public class DataSourceServiceTest {
         }
 
         MySQLDataSourceParamDTO mysqlDatasourceParamDTO = new MySQLDataSourceParamDTO();
-        mysqlDatasourceParamDTO.setHost("192.168.9.1");
-        mysqlDatasourceParamDTO.setPort(1521);
+        mysqlDatasourceParamDTO.setHost("192.168.9.1:1521");
         mysqlDatasourceParamDTO.setDatabase("im");
         mysqlDatasourceParamDTO.setUserName("test");
         mysqlDatasourceParamDTO.setPassword("123456");
@@ -580,8 +574,7 @@ public class DataSourceServiceTest {
         PostgreSQLDataSourceParamDTO postgreSqlDatasourceParam = new PostgreSQLDataSourceParamDTO();
         postgreSqlDatasourceParam.setDatabase(dataSourceName);
         postgreSqlDatasourceParam.setNote(dataSourceDesc);
-        postgreSqlDatasourceParam.setHost("172.16.133.200");
-        postgreSqlDatasourceParam.setPort(5432);
+        postgreSqlDatasourceParam.setHost("172.16.133.200:5432");
         postgreSqlDatasourceParam.setDatabase("dolphinscheduler");
         postgreSqlDatasourceParam.setUserName("postgres");
         postgreSqlDatasourceParam.setPassword("");

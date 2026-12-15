@@ -46,8 +46,7 @@ public class OracleDataSourceProcessorTest {
         props.put("serverTimezone", "utc");
         OracleDataSourceParamDTO oracleDatasourceParamDTO = new OracleDataSourceParamDTO();
         oracleDatasourceParamDTO.setConnectType(DbConnectType.ORACLE_SID);
-        oracleDatasourceParamDTO.setHost("localhost");
-        oracleDatasourceParamDTO.setPort(3308);
+        oracleDatasourceParamDTO.setHost("localhost:3308");
         oracleDatasourceParamDTO.setUserName("root");
         oracleDatasourceParamDTO.setPassword("123456");
         oracleDatasourceParamDTO.setDatabase("default");

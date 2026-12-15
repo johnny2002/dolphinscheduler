@@ -73,10 +73,9 @@ public class DataSourceUtilsTest {
     @Test
     public void testBuildConnectionParams() {
         DelegateDataSourceParamDTO mysqlDatasourceParamDTO = new DelegateDataSourceParamDTO();
-        mysqlDatasourceParamDTO.setHost("localhost");
+        mysqlDatasourceParamDTO.setHost("localhost:3306");
         mysqlDatasourceParamDTO.setDatabase("default");
         mysqlDatasourceParamDTO.setUserName("root");
-        mysqlDatasourceParamDTO.setPort(3306);
         mysqlDatasourceParamDTO.setPassword("123456");
 
         try (
@@ -93,10 +92,9 @@ public class DataSourceUtilsTest {
     @Test
     public void testBuildConnectionParams2() {
         DelegateDataSourceParamDTO mysqlDatasourceParamDTO = new DelegateDataSourceParamDTO();
-        mysqlDatasourceParamDTO.setHost("localhost");
+        mysqlDatasourceParamDTO.setHost("localhost:3306");
         mysqlDatasourceParamDTO.setDatabase("default");
         mysqlDatasourceParamDTO.setUserName("root");
-        mysqlDatasourceParamDTO.setPort(3306);
         mysqlDatasourceParamDTO.setPassword("123456");
         ConnectionParam connectionParam =
                 DataSourceUtils.buildConnectionParams(DbType.MYSQL, JSONUtils.toJsonString(mysqlDatasourceParamDTO));

@@ -45,8 +45,7 @@ public class DorisDataSourceProcessorTest {
 
         dorisDatasourceParamDTO.setUserName("root");
         dorisDatasourceParamDTO.setPassword("123456");
-        dorisDatasourceParamDTO.setHost("localhost");
-        dorisDatasourceParamDTO.setPort(3306);
+        dorisDatasourceParamDTO.setHost("localhost:3306");
         dorisDatasourceParamDTO.setDatabase("default");
         dorisDatasourceParamDTO.setOther(props);
         try (MockedStatic<PasswordUtils> mockedPasswordUtils = Mockito.mockStatic(PasswordUtils.class)) {
@@ -59,8 +58,7 @@ public class DorisDataSourceProcessorTest {
 
         dorisDatasourceParamDTO.setUserName("root");
         dorisDatasourceParamDTO.setPassword("123456");
-        dorisDatasourceParamDTO.setHost("localhost,localhost1");
-        dorisDatasourceParamDTO.setPort(3306);
+        dorisDatasourceParamDTO.setHost("localhost:3306,localhost1:3306");
         dorisDatasourceParamDTO.setDatabase("default");
         dorisDatasourceParamDTO.setOther(props);
         try (MockedStatic<PasswordUtils> mockedPasswordUtils = Mockito.mockStatic(PasswordUtils.class)) {

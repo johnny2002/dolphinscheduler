@@ -43,7 +43,8 @@ export default {
   success: 'Success',
   test_connect: 'Test Connect',
   ip: 'IP',
-  ip_tips: 'Please enter IP',
+  ip_tips:
+    'Please enter host:port, separate multiple hosts with commas, e.g. 127.0.0.1:3306,127.0.0.2:3306',
   port: 'Port',
   port_tips: 'Please enter port',
   database_name: 'Database Name',

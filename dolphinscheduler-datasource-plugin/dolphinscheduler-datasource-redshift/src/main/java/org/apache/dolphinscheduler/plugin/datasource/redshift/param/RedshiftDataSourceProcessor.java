@@ -29,7 +29,6 @@ import org.apache.dolphinscheduler.spi.datasource.ConnectionParam;
 import org.apache.dolphinscheduler.spi.enums.DbType;
 
 import org.apache.commons.collections4.MapUtils;
-import org.apache.commons.lang3.StringUtils;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -53,28 +52,12 @@ public class RedshiftDataSourceProcessor extends AbstractDataSourceProcessor {
         RedshiftConnectionParam connectionParams = (RedshiftConnectionParam) createConnectionParams(connectionJson);
 
         String[] hostSeperator = connectionParams.getAddress().split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
+        String hostPortArray = hostSeperator[hostSeperator.length - 1];
 
         RedshiftDataSourceParamDTO redshiftDatasourceParamDTO = new RedshiftDataSourceParamDTO();
         redshiftDatasourceParamDTO.setMode(connectionParams.getMode());
         redshiftDatasourceParamDTO.setDbUser(connectionParams.getDbUser());
-        if (connectionParams.getMode().equals(RedshiftAuthMode.PASSWORD)) {
-            redshiftDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
-            redshiftDatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
-        } else {
-            if (hostPortArray[0].contains(Constants.COLON)) {
-                String portString = hostPortArray[0].split(Constants.COLON)[1];
-                if (StringUtils.isNumeric(portString)) {
-                    redshiftDatasourceParamDTO.setPort(Integer.parseInt(portString));
-                    redshiftDatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
-                } else {
-                    redshiftDatasourceParamDTO.setHost(hostPortArray[0]);
-                }
-            } else {
-                redshiftDatasourceParamDTO.setHost(hostPortArray[0]);
-            }
-
-        }
+        redshiftDatasourceParamDTO.setHost(hostPortArray);
         redshiftDatasourceParamDTO.setDatabase(connectionParams.getDatabase());
         redshiftDatasourceParamDTO.setUserName(connectionParams.getUser());
         redshiftDatasourceParamDTO.setOther(connectionParams.getOther());
@@ -164,17 +147,9 @@ public class RedshiftDataSourceProcessor extends AbstractDataSourceProcessor {
      */
     private String getAddress(RedshiftDataSourceParamDTO redshiftParam) {
         if (redshiftParam.getMode().equals(RedshiftAuthMode.PASSWORD)) {
-            return String.format("%s%s:%s", DataSourceConstants.JDBC_REDSHIFT, redshiftParam.getHost(),
-                    redshiftParam.getPort());
+            return String.format("%s%s", DataSourceConstants.JDBC_REDSHIFT, redshiftParam.getHost());
         } else if (redshiftParam.getMode().equals(RedshiftAuthMode.IAM_ACCESS_KEY)) {
-            if (redshiftParam.getPort() == null) {
-                // construct IAM_ACCESS_KEY example 1 format
-                return String.format("%s%s", DataSourceConstants.JDBC_REDSHIFT_IAM, redshiftParam.getHost());
-            } else {
-                // construct IAM_ACCESS_KEY example 2 format
-                return String.format("%s%s:%s", DataSourceConstants.JDBC_REDSHIFT_IAM, redshiftParam.getHost(),
-                        redshiftParam.getPort());
-            }
+            return String.format("%s%s", DataSourceConstants.JDBC_REDSHIFT_IAM, redshiftParam.getHost());
         }
         return null;
     }

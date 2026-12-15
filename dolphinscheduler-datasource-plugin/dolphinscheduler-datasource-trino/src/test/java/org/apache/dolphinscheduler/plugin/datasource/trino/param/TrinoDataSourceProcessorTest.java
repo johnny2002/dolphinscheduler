@@ -41,8 +41,7 @@ public class TrinoDataSourceProcessorTest {
         Map<String, String> props = new HashMap<>();
         props.put("serverTimezone", "utc");
         TrinoDataSourceParamDTO TrinoDatasourceParamDTO = new TrinoDataSourceParamDTO();
-        TrinoDatasourceParamDTO.setHost("localhost");
-        TrinoDatasourceParamDTO.setPort(8080);
+        TrinoDatasourceParamDTO.setHost("localhost:8080");
         TrinoDatasourceParamDTO.setDatabase("default");
         TrinoDatasourceParamDTO.setUserName("trino");
         TrinoDatasourceParamDTO.setPassword("trino");
@@ -101,7 +100,7 @@ public class TrinoDataSourceProcessorTest {
         others.put("SSLKeyStorePath", "/home/dolphinscheduler/trino.jks");
         TrinoDataSourceParamDTO trinoDataSourceParamDTO = new TrinoDataSourceParamDTO();
         trinoDataSourceParamDTO.setDatabase("dwh");
-        trinoDataSourceParamDTO.setHost("10.11.12.13");
+        trinoDataSourceParamDTO.setHost("10.11.12.13:8080");
         trinoDataSourceParamDTO.setOther(others);
         Assertions.assertDoesNotThrow(() -> TrinoDatasourceProcessor.checkDatasourceParam(trinoDataSourceParamDTO));
     }

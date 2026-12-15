@@ -60,9 +60,8 @@ public class DamengDataSourceProcessor extends AbstractDataSourceProcessor {
 
         String address = connectionParams.getAddress();
         String[] hostSeperator = address.split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
-        damengDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
-        damengDatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
+        String hostPortArray = hostSeperator[hostSeperator.length - 1];
+        damengDatasourceParamDTO.setHost(hostPortArray);
 
         return damengDatasourceParamDTO;
     }
@@ -70,9 +69,7 @@ public class DamengDataSourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO dataSourceParam) {
         DamengDataSourceParamDTO dmDatasourceParam = (DamengDataSourceParamDTO) dataSourceParam;
-        String address = String
-                .format("%s%s:%s", DataSourceConstants.JDBC_DAMENG, dmDatasourceParam.getHost(),
-                        dmDatasourceParam.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_DAMENG, dmDatasourceParam.getHost());
         String jdbcUrl = StringUtils.isEmpty(dmDatasourceParam.getDatabase()) ? address
                 : String.format("%s/%s", address,
                         dmDatasourceParam.getDatabase());

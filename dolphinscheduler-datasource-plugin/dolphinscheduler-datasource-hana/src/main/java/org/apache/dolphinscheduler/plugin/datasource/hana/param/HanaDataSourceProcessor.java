@@ -54,9 +54,8 @@ public class HanaDataSourceProcessor extends AbstractDataSourceProcessor {
         mysqlDatasourceParamDTO.setDatabase(connectionParams.getDatabase());
         String address = connectionParams.getAddress();
         String[] hostSeperator = address.split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
-        mysqlDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
-        mysqlDatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
+        String hostPortArray = hostSeperator[hostSeperator.length - 1];
+        mysqlDatasourceParamDTO.setHost(hostPortArray);
 
         return mysqlDatasourceParamDTO;
     }
@@ -64,8 +63,7 @@ public class HanaDataSourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO dataSourceParam) {
         HanaDataSourceParamDTO hanaDatasourceParam = (HanaDataSourceParamDTO) dataSourceParam;
-        String address = String.format("%s%s:%s", DataSourceConstants.JDBC_HANA, hanaDatasourceParam.getHost(),
-                hanaDatasourceParam.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_HANA, hanaDatasourceParam.getHost());
         String jdbcUrl = String.format("%s?currentschema=%s", address, hanaDatasourceParam.getDatabase());
 
         HanaConnectionParam hanaConnectionParam = new HanaConnectionParam();

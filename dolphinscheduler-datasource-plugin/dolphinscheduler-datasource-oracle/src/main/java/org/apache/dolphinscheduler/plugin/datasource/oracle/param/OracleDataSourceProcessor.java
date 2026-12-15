@@ -67,9 +67,8 @@ public class OracleDataSourceProcessor extends AbstractDataSourceProcessor {
             hostSeperator = Constants.AT_SIGN;
         }
         String[] hostPort = connectionParams.getAddress().split(hostSeperator);
-        String[] hostPortArray = hostPort[hostPort.length - 1].split(Constants.COMMA);
-        oracleDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
-        oracleDatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
+        String hostPortArray = hostPort[hostPort.length - 1];
+        oracleDatasourceParamDTO.setHost(hostPortArray);
 
         return oracleDatasourceParamDTO;
     }
@@ -80,12 +79,12 @@ public class OracleDataSourceProcessor extends AbstractDataSourceProcessor {
         String address;
         String jdbcUrl;
         if (DbConnectType.ORACLE_SID.equals(oracleParam.getConnectType())) {
-            address = String.format("%s%s:%s",
-                    DataSourceConstants.JDBC_ORACLE_SID, oracleParam.getHost(), oracleParam.getPort());
+            address = String.format("%s%s",
+                    DataSourceConstants.JDBC_ORACLE_SID, oracleParam.getHost());
             jdbcUrl = address + ":" + oracleParam.getDatabase();
         } else {
-            address = String.format("%s%s:%s",
-                    DataSourceConstants.JDBC_ORACLE_SERVICE_NAME, oracleParam.getHost(), oracleParam.getPort());
+            address = String.format("%s%s",
+                    DataSourceConstants.JDBC_ORACLE_SERVICE_NAME, oracleParam.getHost());
             jdbcUrl = address + "/" + oracleParam.getDatabase();
         }
 

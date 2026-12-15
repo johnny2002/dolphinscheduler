@@ -73,17 +73,15 @@ public class OceanBaseDataSourceProcessor extends AbstractDataSourceProcessor {
 
         String address = connectionParams.getAddress();
         String[] hostSeparator = address.split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeparator[hostSeparator.length - 1].split(Constants.COMMA);
-        dataSourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
-        dataSourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
+        String hostPortArray = hostSeparator[hostSeparator.length - 1];
+        dataSourceParamDTO.setHost(hostPortArray);
         return dataSourceParamDTO;
     }
 
     @Override
     public ConnectionParam createConnectionParams(BaseDataSourceParamDTO datasourceParam) {
         OceanBaseDataSourceParamDTO obDataSourceParamDTO = (OceanBaseDataSourceParamDTO) datasourceParam;
-        String address = String.format("%s%s:%s", DataSourceConstants.JDBC_OCEANBASE, obDataSourceParamDTO.getHost(),
-                obDataSourceParamDTO.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_OCEANBASE, obDataSourceParamDTO.getHost());
         String jdbcUrl = String.format("%s/%s", address, obDataSourceParamDTO.getDatabase());
 
         OceanBaseConnectionParam connectionParam = new OceanBaseConnectionParam();

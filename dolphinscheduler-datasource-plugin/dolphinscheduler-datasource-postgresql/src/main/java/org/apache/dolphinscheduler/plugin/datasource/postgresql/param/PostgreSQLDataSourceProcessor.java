@@ -58,9 +58,8 @@ public class PostgreSQLDataSourceProcessor extends AbstractDataSourceProcessor {
 
         String address = connectionParams.getAddress();
         String[] hostSeperator = address.split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
-        postgreSqlDatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
-        postgreSqlDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
+        String hostPortArray = hostSeperator[hostSeperator.length - 1];
+        postgreSqlDatasourceParamDTO.setHost(hostPortArray);
 
         return postgreSqlDatasourceParamDTO;
     }
@@ -68,8 +67,7 @@ public class PostgreSQLDataSourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO datasourceParam) {
         PostgreSQLDataSourceParamDTO postgreSqlParam = (PostgreSQLDataSourceParamDTO) datasourceParam;
-        String address = String.format("%s%s:%s", DataSourceConstants.JDBC_POSTGRESQL, postgreSqlParam.getHost(),
-                postgreSqlParam.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_POSTGRESQL, postgreSqlParam.getHost());
         String jdbcUrl = String.format("%s/%s", address, postgreSqlParam.getDatabase());
 
         PostgreSQLConnectionParam postgreSqlConnectionParam = new PostgreSQLConnectionParam();

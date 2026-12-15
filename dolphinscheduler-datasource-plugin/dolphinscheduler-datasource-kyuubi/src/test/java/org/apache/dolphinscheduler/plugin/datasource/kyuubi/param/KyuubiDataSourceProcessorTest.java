@@ -42,7 +42,7 @@ public class KyuubiDataSourceProcessorTest {
     @Test
     public void testCheckDatasourceParam() {
         KyuubiDataSourceParamDTO kyuubiDatasourceParamDTO = new KyuubiDataSourceParamDTO();
-        kyuubiDatasourceParamDTO.setHost("localhost");
+        kyuubiDatasourceParamDTO.setHost("localhost:3306");
         kyuubiDatasourceParamDTO.setDatabase("default");
         Map<String, String> other = new HashMap<>();
         other.put("serverTimezone", "Asia/Shanghai");
@@ -54,10 +54,9 @@ public class KyuubiDataSourceProcessorTest {
     @Test
     public void testBuildConnectionParams() {
         KyuubiDataSourceParamDTO kyuubiDataSourceParamDTO = new KyuubiDataSourceParamDTO();
-        kyuubiDataSourceParamDTO.setHost("localhost");
+        kyuubiDataSourceParamDTO.setHost("localhost:3306");
         kyuubiDataSourceParamDTO.setDatabase("default");
         kyuubiDataSourceParamDTO.setUserName("root");
-        kyuubiDataSourceParamDTO.setPort(3306);
         kyuubiDataSourceParamDTO.setPassword("123456");
 
         try (
@@ -74,10 +73,9 @@ public class KyuubiDataSourceProcessorTest {
     @Test
     public void testBuildConnectionParams2() {
         KyuubiDataSourceParamDTO kyuubiDataSourceParamDTO = new KyuubiDataSourceParamDTO();
-        kyuubiDataSourceParamDTO.setHost("localhost");
+        kyuubiDataSourceParamDTO.setHost("localhost:3306");
         kyuubiDataSourceParamDTO.setDatabase("default");
         kyuubiDataSourceParamDTO.setUserName("root");
-        kyuubiDataSourceParamDTO.setPort(3306);
         kyuubiDataSourceParamDTO.setPassword("123456");
         ConnectionParam connectionParam =
                 DataSourceUtils.buildConnectionParams(DbType.KYUUBI, JSONUtils.toJsonString(kyuubiDataSourceParamDTO));
@@ -88,8 +86,7 @@ public class KyuubiDataSourceProcessorTest {
         Map<String, String> props = new HashMap<>();
         props.put("serverTimezone", "utc");
         KyuubiDataSourceParamDTO kyuubiDataSourceParamDTO = new KyuubiDataSourceParamDTO();
-        kyuubiDataSourceParamDTO.setHost("localhost1,localhost2");
-        kyuubiDataSourceParamDTO.setPort(5142);
+        kyuubiDataSourceParamDTO.setHost("localhost1:5142,localhost2:5142");
         kyuubiDataSourceParamDTO.setUserName("default");
         kyuubiDataSourceParamDTO.setDatabase("default");
         kyuubiDataSourceParamDTO.setOther(props);
@@ -161,10 +158,9 @@ public class KyuubiDataSourceProcessorTest {
     @Test
     public void testBuildString() {
         KyuubiDataSourceParamDTO kyuubiDataSourceParamDTO = new KyuubiDataSourceParamDTO();
-        kyuubiDataSourceParamDTO.setHost("localhost");
+        kyuubiDataSourceParamDTO.setHost("localhost:3306");
         kyuubiDataSourceParamDTO.setDatabase("default");
         kyuubiDataSourceParamDTO.setUserName("root");
-        kyuubiDataSourceParamDTO.setPort(3306);
         kyuubiDataSourceParamDTO.setPassword("123456");
         Assertions.assertNotNull(kyuubiDataSourceParamDTO.toString());
     }

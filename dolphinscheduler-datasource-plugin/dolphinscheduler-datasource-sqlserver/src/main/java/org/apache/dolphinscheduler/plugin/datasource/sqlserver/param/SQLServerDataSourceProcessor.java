@@ -52,23 +52,20 @@ public class SQLServerDataSourceProcessor extends AbstractDataSourceProcessor {
     public BaseDataSourceParamDTO createDatasourceParamDTO(String connectionJson) {
         SQLServerConnectionParam connectionParams = (SQLServerConnectionParam) createConnectionParams(connectionJson);
         String[] hostSeperator = connectionParams.getAddress().split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
+        String hostPortArray = hostSeperator[hostSeperator.length - 1];
 
         SQLServerDataSourceParamDTO sqlServerDatasourceParamDTO = new SQLServerDataSourceParamDTO();
         sqlServerDatasourceParamDTO.setDatabase(connectionParams.getDatabase());
         sqlServerDatasourceParamDTO.setUserName(connectionParams.getUser());
         sqlServerDatasourceParamDTO.setOther(connectionParams.getOther());
-        sqlServerDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
-        sqlServerDatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
+        sqlServerDatasourceParamDTO.setHost(hostPortArray);
         return sqlServerDatasourceParamDTO;
     }
 
     @Override
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO datasourceParam) {
         SQLServerDataSourceParamDTO sqlServerParam = (SQLServerDataSourceParamDTO) datasourceParam;
-        String address =
-                String.format("%s%s:%s", DataSourceConstants.JDBC_SQLSERVER, sqlServerParam.getHost(),
-                        sqlServerParam.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_SQLSERVER, sqlServerParam.getHost());
         String jdbcUrl = address + ";databaseName=" + sqlServerParam.getDatabase();
 
         SQLServerConnectionParam sqlServerConnectionParam = new SQLServerConnectionParam();

@@ -43,8 +43,7 @@ public class HiveDataSourceProcessorTest {
         Map<String, String> props = new HashMap<>();
         props.put("serverTimezone", "utc");
         HiveDataSourceParamDTO hiveDataSourceParamDTO = new HiveDataSourceParamDTO();
-        hiveDataSourceParamDTO.setHost("localhost1,localhost2");
-        hiveDataSourceParamDTO.setPort(5142);
+        hiveDataSourceParamDTO.setHost("localhost1:5142,localhost2:5142");
         hiveDataSourceParamDTO.setUserName("default");
         hiveDataSourceParamDTO.setDatabase("default");
         hiveDataSourceParamDTO.setOther(props);

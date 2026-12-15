@@ -43,7 +43,7 @@ export default {
   success: '成功',
   test_connect: '测试连接',
   ip: 'IP主机名',
-  ip_tips: '请输入IP主机名',
+  ip_tips: '请输入主机:端口，多主机用英文逗号分隔，例如 127.0.0.1:3306,127.0.0.2:3306',
   port: '端口',
   port_tips: '请输入端口',
   database_name: '数据库名',

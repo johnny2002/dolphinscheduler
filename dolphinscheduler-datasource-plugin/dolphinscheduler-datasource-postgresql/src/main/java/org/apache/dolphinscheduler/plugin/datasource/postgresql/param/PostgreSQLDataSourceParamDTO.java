@@ -26,7 +26,6 @@ public class PostgreSQLDataSourceParamDTO extends BaseDataSourceParamDTO {
     public String toString() {
         return "PostgreSQLDataSourceParamDTO{"
                 + "host='" + host + '\''
-                + ", port=" + port
                 + ", database='" + database + '\''
                 + ", userName='" + userName + '\''
                 + ", password='" + password + '\''

@@ -45,8 +45,7 @@ public class SQLServerDataSourceProcessorTest {
         sqlServerDatasourceParamDTO.setUserName("root");
         sqlServerDatasourceParamDTO.setPassword("123456");
         sqlServerDatasourceParamDTO.setDatabase("default");
-        sqlServerDatasourceParamDTO.setHost("localhost");
-        sqlServerDatasourceParamDTO.setPort(1234);
+        sqlServerDatasourceParamDTO.setHost("localhost:1234");
         sqlServerDatasourceParamDTO.setOther(props);
         sqlServerDatasourceParamDTO.setMode(AzureSQLAuthMode.SQL_PASSWORD);
 

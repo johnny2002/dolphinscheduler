@@ -47,8 +47,7 @@ public class PostgreSQLDataSourceProcessorTest {
         PostgreSQLDataSourceParamDTO postgreSqlDatasourceParamDTO = new PostgreSQLDataSourceParamDTO();
         postgreSqlDatasourceParamDTO.setUserName("root");
         postgreSqlDatasourceParamDTO.setPassword("123456");
-        postgreSqlDatasourceParamDTO.setHost("localhost");
-        postgreSqlDatasourceParamDTO.setPort(3308);
+        postgreSqlDatasourceParamDTO.setHost("localhost:3308");
         postgreSqlDatasourceParamDTO.setDatabase("default");
         postgreSqlDatasourceParamDTO.setOther(props);
         try (MockedStatic<PasswordUtils> mockedStaticPasswordUtils = Mockito.mockStatic(PasswordUtils.class)) {

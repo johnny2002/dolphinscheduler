@@ -62,10 +62,9 @@ public class DataSourceUtilsTest {
     @Test
     public void testBuildConnectionParamTwo() {
         DorisDataSourceParamDTO dorisDatasourceParamDTO = new DorisDataSourceParamDTO();
-        dorisDatasourceParamDTO.setHost("localhost");
+        dorisDatasourceParamDTO.setHost("localhost:3306");
         dorisDatasourceParamDTO.setDatabase("default");
         dorisDatasourceParamDTO.setUserName("root");
-        dorisDatasourceParamDTO.setPort(3306);
         dorisDatasourceParamDTO.setPassword("123456");
 
         try (
@@ -82,10 +81,9 @@ public class DataSourceUtilsTest {
     @Test
     public void testBuildConnectionParamsThree() {
         DorisDataSourceParamDTO dorisDatasourceParamDTO = new DorisDataSourceParamDTO();
-        dorisDatasourceParamDTO.setHost("localhost");
+        dorisDatasourceParamDTO.setHost("localhost:3306");
         dorisDatasourceParamDTO.setDatabase("default");
         dorisDatasourceParamDTO.setUserName("root");
-        dorisDatasourceParamDTO.setPort(3306);
         dorisDatasourceParamDTO.setPassword("123456");
         ConnectionParam connectionParam =
                 DataSourceUtils.buildConnectionParams(DbType.DORIS, JSONUtils.toJsonString(dorisDatasourceParamDTO));

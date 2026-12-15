@@ -56,9 +56,8 @@ public class DatabendDataSourceProcessor extends AbstractDataSourceProcessor {
         databendDatasourceParamDTO.setOther(connectionParams.getOther());
 
         String[] hostSeperator = connectionParams.getAddress().split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
-        databendDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
-        databendDatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
+        String hostPortArray = hostSeperator[hostSeperator.length - 1];
+        databendDatasourceParamDTO.setHost(hostPortArray);
 
         return databendDatasourceParamDTO;
     }
@@ -66,8 +65,7 @@ public class DatabendDataSourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public ConnectionParam createConnectionParams(BaseDataSourceParamDTO datasourceParam) {
         DatabendDataSourceParamDTO databendParam = (DatabendDataSourceParamDTO) datasourceParam;
-        String address = String.format("%s%s:%s", DataSourceConstants.JDBC_DATABEND, databendParam.getHost(),
-                databendParam.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_DATABEND, databendParam.getHost());
         String jdbcUrl = address + "/" + databendParam.getDatabase();
 
         DatabendConnectionParam databendConnectionParam = new DatabendConnectionParam();

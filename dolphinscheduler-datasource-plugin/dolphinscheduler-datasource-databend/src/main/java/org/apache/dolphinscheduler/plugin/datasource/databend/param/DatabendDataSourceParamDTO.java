@@ -26,7 +26,7 @@ public class DatabendDataSourceParamDTO extends BaseDataSourceParamDTO {
     public String toString() {
         return "DatabendDataSourceParamDTO{"
                 + "host='" + host + '\''
-                + ", port=" + port
+                
                 + ", database='" + database + '\''
                 + ", userName='" + userName + '\''
                 + ", password='" + password + '\''

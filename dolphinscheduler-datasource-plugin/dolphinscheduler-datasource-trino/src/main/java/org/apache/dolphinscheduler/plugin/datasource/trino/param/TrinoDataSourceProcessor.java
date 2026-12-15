@@ -53,12 +53,10 @@ public class TrinoDataSourceProcessor extends AbstractDataSourceProcessor {
         TrinoConnectionParam connectionParams = (TrinoConnectionParam) createConnectionParams(connectionJson);
 
         String[] hostSeperator = connectionParams.getAddress().split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
+        String hostPortArray = hostSeperator[hostSeperator.length - 1];
 
         TrinoDataSourceParamDTO TrinoDatasourceParamDTO = new TrinoDataSourceParamDTO();
-        String[] split = hostPortArray[0].split(Constants.COLON);
-        TrinoDatasourceParamDTO.setHost(split[0]);
-        TrinoDatasourceParamDTO.setPort(Integer.valueOf(split[1]));
+        TrinoDatasourceParamDTO.setHost(hostPortArray);
         TrinoDatasourceParamDTO.setDatabase(connectionParams.getDatabase());
         TrinoDatasourceParamDTO.setUserName(connectionParams.getUser());
         TrinoDatasourceParamDTO.setOther(connectionParams.getOther());
@@ -69,8 +67,7 @@ public class TrinoDataSourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO datasourceParam) {
         TrinoDataSourceParamDTO TrinoParam = (TrinoDataSourceParamDTO) datasourceParam;
-        String address =
-                String.format("%s%s:%s", DataSourceConstants.JDBC_TRINO, TrinoParam.getHost(), TrinoParam.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_TRINO, TrinoParam.getHost());
         String jdbcUrl = address + "/" + TrinoParam.getDatabase();
 
         TrinoConnectionParam TrinoConnectionParam = new TrinoConnectionParam();

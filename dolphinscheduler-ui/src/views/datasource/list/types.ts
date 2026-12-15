@@ -29,8 +29,6 @@ interface IDataSourceDetail extends Omit<IDataSource, 'other'> {
 interface IDataBaseOption extends SelectBaseOption {
   label: string
   value: string
-  defaultPort: number
-  previousPort?: number
 }
 
 type IDataBaseOptionKeys = {

@@ -73,7 +73,6 @@ interface IDataSource {
   name?: string
   note?: string
   host?: string
-  port?: number
   principal?: string
   javaSecurityKrb5Conf?: string
   loginUserKeytabUsername?: string

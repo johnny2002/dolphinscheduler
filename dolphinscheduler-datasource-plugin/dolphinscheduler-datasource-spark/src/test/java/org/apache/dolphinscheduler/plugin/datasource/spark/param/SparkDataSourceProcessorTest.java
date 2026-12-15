@@ -44,8 +44,7 @@ public class SparkDataSourceProcessorTest {
         SparkDataSourceParamDTO sparkDatasourceParamDTO = new SparkDataSourceParamDTO();
         sparkDatasourceParamDTO.setUserName("root");
         sparkDatasourceParamDTO.setPassword("12345");
-        sparkDatasourceParamDTO.setHost("localhost1,localhost2");
-        sparkDatasourceParamDTO.setPort(1234);
+        sparkDatasourceParamDTO.setHost("localhost1:1234,localhost2:1234");
         sparkDatasourceParamDTO.setDatabase("default");
         sparkDatasourceParamDTO.setOther(props);
 

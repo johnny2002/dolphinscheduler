@@ -57,9 +57,8 @@ public class ClickHouseDataSourceProcessor extends AbstractDataSourceProcessor {
         clickHouseDatasourceParamDTO.setOther(connectionParams.getOther());
 
         String[] hostSeperator = connectionParams.getAddress().split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
-        clickHouseDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
-        clickHouseDatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
+        String hostPortArray = hostSeperator[hostSeperator.length - 1];
+        clickHouseDatasourceParamDTO.setHost(hostPortArray);
 
         return clickHouseDatasourceParamDTO;
     }
@@ -67,8 +66,7 @@ public class ClickHouseDataSourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public ConnectionParam createConnectionParams(BaseDataSourceParamDTO datasourceParam) {
         ClickHouseDataSourceParamDTO clickHouseParam = (ClickHouseDataSourceParamDTO) datasourceParam;
-        String address = String.format("%s%s:%s", DataSourceConstants.JDBC_CLICKHOUSE, clickHouseParam.getHost(),
-                clickHouseParam.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_CLICKHOUSE, clickHouseParam.getHost());
         String jdbcUrl = address + "/" + clickHouseParam.getDatabase();
 
         ClickHouseConnectionParam clickhouseConnectionParam = new ClickHouseConnectionParam();

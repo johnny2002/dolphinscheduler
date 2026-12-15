@@ -49,7 +49,7 @@ public class VerticaDataSourceProcessor extends AbstractDataSourceProcessor {
         VerticaConnectionParam connectionParams = (VerticaConnectionParam) createConnectionParams(connectionJson);
         VerticaDataSourceParamDTO verticaDatasourceParamDTO = new VerticaDataSourceParamDTO();
 
-        verticaDatasourceParamDTO.setHostAndPortByAddress(connectionParams.getAddress());
+        verticaDatasourceParamDTO.setHostByAddress(connectionParams.getAddress());
         verticaDatasourceParamDTO.setUserName(connectionParams.getUser());
         verticaDatasourceParamDTO.setDatabase(connectionParams.getDatabase());
         verticaDatasourceParamDTO.setOther(connectionParams.getOther());
@@ -61,8 +61,7 @@ public class VerticaDataSourceProcessor extends AbstractDataSourceProcessor {
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO dataSourceParam) {
         VerticaDataSourceParamDTO verticaDatasourceParam = (VerticaDataSourceParamDTO) dataSourceParam;
         // address format: "jdbc:vertica://VerticaHost:portNumber"
-        String address = String.format("%s%s:%s", DataSourceConstants.JDBC_VERTICA, verticaDatasourceParam.getHost(),
-                verticaDatasourceParam.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_VERTICA, verticaDatasourceParam.getHost());
         // jdbc format: "jdbc:vertica://VerticaHost:portNumber/databaseName"
         String jdbcUrl = String.format("%s/%s", address, verticaDatasourceParam.getDatabase());
 

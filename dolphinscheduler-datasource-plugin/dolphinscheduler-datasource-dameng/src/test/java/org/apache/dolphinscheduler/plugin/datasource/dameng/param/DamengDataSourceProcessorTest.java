@@ -38,8 +38,7 @@ public class DamengDataSourceProcessorTest {
         DamengDataSourceParamDTO damengDatasourceParamDTO = new DamengDataSourceParamDTO();
         damengDatasourceParamDTO.setUserName("SYSDBA");
         damengDatasourceParamDTO.setPassword("SYSDBA");
-        damengDatasourceParamDTO.setHost("localhost");
-        damengDatasourceParamDTO.setPort(5236);
+        damengDatasourceParamDTO.setHost("localhost:5236");
         damengDatasourceParamDTO.setDatabase("PERSON");
 
         try (MockedStatic<PasswordUtils> mockedPasswordUtils = Mockito.mockStatic(PasswordUtils.class)) {

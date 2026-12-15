@@ -58,9 +58,8 @@ public class Db2DataSourceProcessor extends AbstractDataSourceProcessor {
         db2DatasourceParamDTO.setUserName(connectionParams.getUser());
 
         String[] hostSeperator = connectionParams.getAddress().split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
-        db2DatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
-        db2DatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
+        String hostPortArray = hostSeperator[hostSeperator.length - 1];
+        db2DatasourceParamDTO.setHost(hostPortArray);
 
         return db2DatasourceParamDTO;
     }
@@ -68,7 +67,7 @@ public class Db2DataSourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO datasourceParam) {
         Db2DataSourceParamDTO db2Param = (Db2DataSourceParamDTO) datasourceParam;
-        String address = String.format("%s%s:%s", DataSourceConstants.JDBC_DB2, db2Param.getHost(), db2Param.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_DB2, db2Param.getHost());
         String jdbcUrl = String.format("%s/%s", address, db2Param.getDatabase());
 
         Db2ConnectionParam db2ConnectionParam = new Db2ConnectionParam();

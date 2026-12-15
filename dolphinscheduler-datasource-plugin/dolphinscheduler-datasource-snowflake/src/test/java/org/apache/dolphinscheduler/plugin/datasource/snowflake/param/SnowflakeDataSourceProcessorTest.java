@@ -43,7 +43,7 @@ public class SnowflakeDataSourceProcessorTest {
     @Test
     public void testCheckDatasourceParam() {
         SnowflakeDatasourceParamDTO snowflakeDatasourceParamDTO = new SnowflakeDatasourceParamDTO();
-        snowflakeDatasourceParamDTO.setHost("localhost");
+        snowflakeDatasourceParamDTO.setHost("localhost:3306");
         snowflakeDatasourceParamDTO.setDatabase("default");
         Map<String, String> other = new HashMap<>();
         other.put("serverTimezone", "Asia/Shanghai");
@@ -55,10 +55,9 @@ public class SnowflakeDataSourceProcessorTest {
     @Test
     public void testBuildConnectionParams() {
         SnowflakeDatasourceParamDTO snowflakeDatasourceParamDTO = new SnowflakeDatasourceParamDTO();
-        snowflakeDatasourceParamDTO.setHost("localhost");
+        snowflakeDatasourceParamDTO.setHost("localhost:3306");
         snowflakeDatasourceParamDTO.setDatabase("default");
         snowflakeDatasourceParamDTO.setUserName("root");
-        snowflakeDatasourceParamDTO.setPort(3306);
         snowflakeDatasourceParamDTO.setPassword("123456");
         try (
                 MockedStatic<PasswordUtils> mockedStaticPasswordUtils = Mockito.mockStatic(PasswordUtils.class);
@@ -74,10 +73,9 @@ public class SnowflakeDataSourceProcessorTest {
     @Test
     public void testBuildConnectionParams2() {
         SnowflakeDatasourceParamDTO snowflakeDatasourceParamDTO = new SnowflakeDatasourceParamDTO();
-        snowflakeDatasourceParamDTO.setHost("localhost");
+        snowflakeDatasourceParamDTO.setHost("localhost:3306");
         snowflakeDatasourceParamDTO.setDatabase("default");
         snowflakeDatasourceParamDTO.setUserName("root");
-        snowflakeDatasourceParamDTO.setPort(3306);
         snowflakeDatasourceParamDTO.setPassword("123456");
         ConnectionParam connectionParam =
                 DataSourceUtils.buildConnectionParams(DbType.SNOWFLAKE,
@@ -90,8 +88,7 @@ public class SnowflakeDataSourceProcessorTest {
         Map<String, String> props = new HashMap<>();
         props.put("serverTimezone", "utc");
         SnowflakeDatasourceParamDTO snowflakeDataSourceParamDTO = new SnowflakeDatasourceParamDTO();
-        snowflakeDataSourceParamDTO.setHost("localhost1,localhost2");
-        snowflakeDataSourceParamDTO.setPort(5142);
+        snowflakeDataSourceParamDTO.setHost("localhost1:5142,localhost2:5142");
         snowflakeDataSourceParamDTO.setUserName("default");
         snowflakeDataSourceParamDTO.setDatabase("default");
         snowflakeDataSourceParamDTO.setOther(props);
@@ -177,10 +174,9 @@ public class SnowflakeDataSourceProcessorTest {
     @Test
     public void testBuildString() {
         SnowflakeDatasourceParamDTO snowflakeDatasourceParamDT = new SnowflakeDatasourceParamDTO();
-        snowflakeDatasourceParamDT.setHost("localhost");
+        snowflakeDatasourceParamDT.setHost("localhost:3306");
         snowflakeDatasourceParamDT.setDatabase("default");
         snowflakeDatasourceParamDT.setUserName("root");
-        snowflakeDatasourceParamDT.setPort(3306);
         snowflakeDatasourceParamDT.setPassword("123456");
         Assertions.assertNotNull(snowflakeDatasourceParamDT.toString());
     }

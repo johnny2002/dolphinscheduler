@@ -45,7 +45,6 @@ const getInitialValues = (defaultType: IDataBase = 'MYSQL'): IDataSourceDetail =
   name: '',
   note: '',
   host: '',
-  port: datasourceType[defaultType].defaultPort,
   principal: '',
   javaSecurityKrb5Conf: '',
   loginUserKeytabUsername: '',
@@ -66,7 +65,6 @@ const getInitialValues = (defaultType: IDataBase = 'MYSQL'): IDataSourceDetail =
 const DEFAULT_VISIBILITY_STATE = {
   requiredDataBase: true,
   showHost: true,
-  showPort: true,
   showUserName: true,
   showPassword: true,
   showRealDatasource: false,
@@ -124,13 +122,11 @@ export function useForm(id?: number) {
     Object.assign(state, DEFAULT_VISIBILITY_STATE)
 
     // 2. 基础表单值更新
-    state.detailForm.port = options.previousPort || options.defaultPort
     state.detailForm.type = type
 
     // 3. 通用显隐规则
     state.requiredDataBase = !NO_REQUIRED_DB_TYPES.includes(type)
     state.showHost = type !== 'ATHENA'
-    state.showPort = type !== 'ATHENA'
     state.showAwsRegion = AWS_REGION_TYPES.includes(type)
     state.showMode = MODE_REQUIRED_TYPES.includes(type)
     state.showRealDatasource = type === 'DELEGATE'
@@ -172,34 +168,18 @@ export function useForm(id?: number) {
       },
       ZEPPELIN: () => {
         state.showHost = false
-        state.showPort = false
       },
       SAGEMAKER: () => {
         state.showHost = false
-        state.showPort = false
       },
       DELEGATE: () => {
         state.showHost = false
-        state.showPort = false
         state.showUserName = false
         state.showPassword = false
       }
     }
 
     typeConfig[type]?.()
-  }
-
-  /**
-   * 更新端口缓存
-   */
-  const changePort = () => {
-    const type = state.detailForm.type
-    if (!type) return
-    
-    const currentOption = datasourceType[type]
-    if (currentOption) {
-      currentOption.previousPort = state.detailForm.port
-    }
   }
 
   /**
@@ -230,7 +210,6 @@ export function useForm(id?: number) {
   return {
     state,
     changeType,
-    changePort,
     resetFieldsValue,
     setFieldsValue,
     getFieldsValue
@@ -260,16 +239,6 @@ function getFormRules(t: (...args: any[]) => string, getState: () => any) {
         const { detailForm, showHost } = getState()
         if (!detailForm.host && showHost) {
           return new Error(t('datasource.ip_tips'))
-        }
-      }
-    },
-    port: {
-      trigger: ['input'],
-      validator() {
-        const { detailForm, showPort, showMode } = getState()
-        if (showMode && detailForm.mode === 'IAM-accessKey') return
-        if (!detailForm.port && showPort) {
-          return new Error(t('datasource.port_tips'))
         }
       }
     },
@@ -380,32 +349,32 @@ function getFormRules(t: (...args: any[]) => string, getState: () => any) {
 
 // ===================== 数据源类型配置（保持原有结构） =====================
 export const datasourceType: IDataBaseOptionKeys = {
-  MYSQL: { value: 'MYSQL', label: 'MYSQL', defaultPort: 3306 },
-  POSTGRESQL: { value: 'POSTGRESQL', label: 'POSTGRESQL', defaultPort: 5432 },
-  HIVE: { value: 'HIVE', label: 'HIVE/IMPALA', defaultPort: 10000 },
-  KYUUBI: { value: 'KYUUBI', label: 'KYUUBI', defaultPort: 10000 },
-  SPARK: { value: 'SPARK', label: 'SPARK', defaultPort: 10015 },
-  CLICKHOUSE: { value: 'CLICKHOUSE', label: 'CLICKHOUSE', defaultPort: 8123 },
-  ORACLE: { value: 'ORACLE', label: 'ORACLE', defaultPort: 1521 },
-  SQLSERVER: { value: 'SQLSERVER', label: 'SQLSERVER', defaultPort: 1433 },
-  DB2: { value: 'DB2', label: 'DB2', defaultPort: 50000 },
-  VERTICA: { value: 'VERTICA', label: 'VERTICA', defaultPort: 5433 },
-  PRESTO: { value: 'PRESTO', label: 'PRESTO', defaultPort: 8080 },
-  REDSHIFT: { value: 'REDSHIFT', label: 'REDSHIFT', defaultPort: 5439 },
-  ATHENA: { value: 'ATHENA', label: 'ATHENA', defaultPort: 0 },
-  TRINO: { value: 'TRINO', label: 'TRINO', defaultPort: 8080 },
-  AZURESQL: { value: 'AZURESQL', label: 'AZURESQL', defaultPort: 1433 },
-  STARROCKS: { value: 'STARROCKS', label: 'STARROCKS', defaultPort: 9030 },
-  DAMENG: { value: 'DAMENG', label: 'DAMENG', defaultPort: 5236 },
-  OCEANBASE: { value: 'OCEANBASE', label: 'OCEANBASE', defaultPort: 2881 },
-  SNOWFLAKE: { value: 'SNOWFLAKE', label: 'SNOWFLAKE', defaultPort: 3306 },
-  SSH: { value: 'SSH', label: 'SSH', defaultPort: 22 },
-  DATABEND: { value: 'DATABEND', label: 'DATABEND', defaultPort: 8000 },
-  HANA: { value: 'HANA', label: 'HANA', defaultPort: 30015 },
-  ZEPPELIN: { value: 'ZEPPELIN', label: 'ZEPPELIN', defaultPort: 8080 },
-  DORIS: { value: 'DORIS', label: 'DORIS', defaultPort: 9030 },
-  SAGEMAKER: { value: 'SAGEMAKER', label: 'SAGEMAKER', defaultPort: 0 },
-  DELEGATE: { value: 'DELEGATE', label: 'DELEGATE', defaultPort: 0 }
+  MYSQL: { value: 'MYSQL', label: 'MYSQL' },
+  POSTGRESQL: { value: 'POSTGRESQL', label: 'POSTGRESQL' },
+  HIVE: { value: 'HIVE', label: 'HIVE/IMPALA' },
+  KYUUBI: { value: 'KYUUBI', label: 'KYUUBI' },
+  SPARK: { value: 'SPARK', label: 'SPARK' },
+  CLICKHOUSE: { value: 'CLICKHOUSE', label: 'CLICKHOUSE' },
+  ORACLE: { value: 'ORACLE', label: 'ORACLE' },
+  SQLSERVER: { value: 'SQLSERVER', label: 'SQLSERVER' },
+  DB2: { value: 'DB2', label: 'DB2' },
+  VERTICA: { value: 'VERTICA', label: 'VERTICA' },
+  PRESTO: { value: 'PRESTO', label: 'PRESTO' },
+  REDSHIFT: { value: 'REDSHIFT', label: 'REDSHIFT' },
+  ATHENA: { value: 'ATHENA', label: 'ATHENA' },
+  TRINO: { value: 'TRINO', label: 'TRINO' },
+  AZURESQL: { value: 'AZURESQL', label: 'AZURESQL' },
+  STARROCKS: { value: 'STARROCKS', label: 'STARROCKS' },
+  DAMENG: { value: 'DAMENG', label: 'DAMENG' },
+  OCEANBASE: { value: 'OCEANBASE', label: 'OCEANBASE' },
+  SNOWFLAKE: { value: 'SNOWFLAKE', label: 'SNOWFLAKE' },
+  SSH: { value: 'SSH', label: 'SSH' },
+  DATABEND: { value: 'DATABEND', label: 'DATABEND' },
+  HANA: { value: 'HANA', label: 'HANA' },
+  ZEPPELIN: { value: 'ZEPPELIN', label: 'ZEPPELIN' },
+  DORIS: { value: 'DORIS', label: 'DORIS' },
+  SAGEMAKER: { value: 'SAGEMAKER', label: 'SAGEMAKER' },
+  DELEGATE: { value: 'DELEGATE', label: 'DELEGATE' }
 }
 
 /** 数据源类型列表（用于下拉选择） */

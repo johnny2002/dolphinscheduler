@@ -26,7 +26,6 @@ public class HiveDataSourceParamDTO extends BaseHDFSDataSourceParamDTO {
     public String toString() {
         return "HiveDataSourceParamDTO{"
                 + "host='" + host + '\''
-                + ", port=" + port
                 + ", database='" + database + '\''
                 + ", principal='" + principal + '\''
                 + ", userName='" + userName + '\''

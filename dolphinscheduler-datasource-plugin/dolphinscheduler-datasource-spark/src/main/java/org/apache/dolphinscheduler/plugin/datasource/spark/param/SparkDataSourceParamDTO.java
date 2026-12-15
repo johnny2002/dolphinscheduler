@@ -26,7 +26,6 @@ public class SparkDataSourceParamDTO extends BaseHDFSDataSourceParamDTO {
     public String toString() {
         return "SparkDataSourceParamDTO{"
                 + "host='" + host + '\''
-                + ", port=" + port
                 + ", database='" + database + '\''
                 + ", principal='" + principal + '\''
                 + ", userName='" + userName + '\''

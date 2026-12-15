@@ -61,10 +61,9 @@ public class DataSourceUtilsTest {
     @Test
     public void testBuildConnectionParams() {
         VerticaDataSourceParamDTO verticaDatasourceParamDTO = new VerticaDataSourceParamDTO();
-        verticaDatasourceParamDTO.setHost("localhost");
+        verticaDatasourceParamDTO.setHost("localhost:5433");
         verticaDatasourceParamDTO.setDatabase("default");
         verticaDatasourceParamDTO.setUserName("root");
-        verticaDatasourceParamDTO.setPort(5433);
         verticaDatasourceParamDTO.setPassword("123456");
 
         try (
@@ -81,10 +80,9 @@ public class DataSourceUtilsTest {
     @Test
     public void testBuildConnectionParams2() {
         VerticaDataSourceParamDTO verticaDatasourceParamDTO = new VerticaDataSourceParamDTO();
-        verticaDatasourceParamDTO.setHost("localhost");
+        verticaDatasourceParamDTO.setHost("localhost:5433");
         verticaDatasourceParamDTO.setDatabase("default");
         verticaDatasourceParamDTO.setUserName("root");
-        verticaDatasourceParamDTO.setPort(5433);
         verticaDatasourceParamDTO.setPassword("123456");
         ConnectionParam connectionParam = DataSourceUtils.buildConnectionParams(DbType.VERTICA,
                 JSONUtils.toJsonString(verticaDatasourceParamDTO));

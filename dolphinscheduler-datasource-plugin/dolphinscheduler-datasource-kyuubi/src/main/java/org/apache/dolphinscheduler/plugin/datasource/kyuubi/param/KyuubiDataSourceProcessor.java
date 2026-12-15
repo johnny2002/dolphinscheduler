@@ -56,14 +56,8 @@ public class KyuubiDataSourceProcessor extends AbstractDataSourceProcessor {
         kyuubiDataSourceParamDTO.setOther(kyuubiConnectionParam.getOther());
 
         String[] tmpArray = kyuubiConnectionParam.getAddress().split(Constants.DOUBLE_SLASH);
-        StringBuilder hosts = new StringBuilder();
         String[] hostPortArray = tmpArray[tmpArray.length - 1].split(Constants.COMMA);
-        for (String hostPort : hostPortArray) {
-            hosts.append(hostPort.split(Constants.COLON)[0]).append(Constants.COMMA);
-        }
-        hosts.deleteCharAt(hosts.length() - 1);
-        kyuubiDataSourceParamDTO.setHost(hosts.toString());
-        kyuubiDataSourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
+        kyuubiDataSourceParamDTO.setHost(String.join(Constants.COMMA, hostPortArray));
 
         return kyuubiDataSourceParamDTO;
     }
@@ -71,16 +65,11 @@ public class KyuubiDataSourceProcessor extends AbstractDataSourceProcessor {
     @Override
     public BaseConnectionParam createConnectionParams(BaseDataSourceParamDTO datasourceParam) {
         KyuubiDataSourceParamDTO kyuubiParam = (KyuubiDataSourceParamDTO) datasourceParam;
-        StringBuilder address = new StringBuilder();
-        address.append(DataSourceConstants.JDBC_KYUUBI);
-        for (String zkHost : kyuubiParam.getHost().split(",")) {
-            address.append(String.format("%s:%s,", zkHost, kyuubiParam.getPort()));
-        }
-        address.deleteCharAt(address.length() - 1);
+        String address = DataSourceConstants.JDBC_KYUUBI + kyuubiParam.getHost();
         String jdbcUrl = address + "/" + kyuubiParam.getDatabase();
         KyuubiConnectionParam kyuubiConnectionParam = new KyuubiConnectionParam();
         kyuubiConnectionParam.setDatabase(kyuubiParam.getDatabase());
-        kyuubiConnectionParam.setAddress(address.toString());
+        kyuubiConnectionParam.setAddress(address);
         kyuubiConnectionParam.setJdbcUrl(jdbcUrl);
         kyuubiConnectionParam.setUser(kyuubiParam.getUserName());
         kyuubiConnectionParam.setPassword(PasswordUtils.encodePassword(kyuubiParam.getPassword()));

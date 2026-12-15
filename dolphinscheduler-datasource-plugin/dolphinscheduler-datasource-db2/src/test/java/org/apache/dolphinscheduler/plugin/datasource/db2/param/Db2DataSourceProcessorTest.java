@@ -45,8 +45,7 @@ public class Db2DataSourceProcessorTest {
         Db2DataSourceParamDTO db2DatasourceParamDTO = new Db2DataSourceParamDTO();
         db2DatasourceParamDTO.setUserName("root");
         db2DatasourceParamDTO.setPassword("123456");
-        db2DatasourceParamDTO.setHost("localhost");
-        db2DatasourceParamDTO.setPort(5142);
+        db2DatasourceParamDTO.setHost("localhost:5142");
         db2DatasourceParamDTO.setDatabase("default");
         db2DatasourceParamDTO.setOther(props);
         try (MockedStatic<PasswordUtils> mockedStaticPasswordUtils = Mockito.mockStatic(PasswordUtils.class)) {

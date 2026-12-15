@@ -67,8 +67,7 @@ public class SSHDataSourceProcessor extends AbstractDataSourceProcessor {
 
         sshDataSourceParamDTO.setUserName(connectionParams.getUser());
         sshDataSourceParamDTO.setPassword(connectionParams.getPassword());
-        sshDataSourceParamDTO.setHost(connectionParams.getHost());
-        sshDataSourceParamDTO.setPort(connectionParams.getPort());
+        sshDataSourceParamDTO.setHost(connectionParams.getHost() + ":" + connectionParams.getPort());
         sshDataSourceParamDTO.setPublicKey(connectionParams.getPublicKey());
 
         return sshDataSourceParamDTO;
@@ -80,8 +79,14 @@ public class SSHDataSourceProcessor extends AbstractDataSourceProcessor {
         SSHConnectionParam sshConnectionParam = new SSHConnectionParam();
         sshConnectionParam.setUser(sshDataSourceParam.getUserName());
         sshConnectionParam.setPassword(sshDataSourceParam.getPassword());
-        sshConnectionParam.setHost(sshDataSourceParam.getHost());
-        sshConnectionParam.setPort(sshDataSourceParam.getPort());
+        String host = sshDataSourceParam.getHost();
+        int colonIndex = host.lastIndexOf(":");
+        if (colonIndex == -1) {
+            sshConnectionParam.setHost(host);
+        } else {
+            sshConnectionParam.setHost(host.substring(0, colonIndex));
+            sshConnectionParam.setPort(Integer.parseInt(host.substring(colonIndex + 1)));
+        }
         sshConnectionParam.setPublicKey(sshDataSourceParam.getPublicKey());
 
         return sshConnectionParam;

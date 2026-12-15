@@ -69,6 +69,22 @@ public abstract class AbstractDataSourceProcessor implements DataSourceProcessor
      * @param host datasource host
      */
     protected void checkHost(String host) {
+        // host may contain multiple 'host:port' entries separated by ','
+        for (String hostPort : host.split(",")) {
+            String ip = hostPort;
+            int colonIndex = hostPort.lastIndexOf(":");
+            if (colonIndex != -1) {
+                String port = hostPort.substring(colonIndex + 1);
+                ip = hostPort.substring(0, colonIndex);
+                if (!StringUtils.isNumeric(port)) {
+                    throw new IllegalArgumentException("datasource host port illegal");
+                }
+            }
+            checkSingleHost(ip);
+        }
+    }
+
+    private void checkSingleHost(String host) {
         if (com.google.common.net.InetAddresses.isInetAddress(host)) {
         } else if (!IPV4_PATTERN.matcher(host).matches() || !IPV6_PATTERN.matcher(host).matches()) {
             throw new IllegalArgumentException("datasource host illegal");

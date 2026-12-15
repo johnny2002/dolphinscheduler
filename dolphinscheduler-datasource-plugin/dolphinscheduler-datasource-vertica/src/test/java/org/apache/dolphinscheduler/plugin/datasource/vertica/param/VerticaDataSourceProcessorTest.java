@@ -43,8 +43,7 @@ public class VerticaDataSourceProcessorTest {
         VerticaDataSourceParamDTO verticaDatasourceParamDTO = new VerticaDataSourceParamDTO();
         verticaDatasourceParamDTO.setUserName("root");
         verticaDatasourceParamDTO.setPassword("123456");
-        verticaDatasourceParamDTO.setHost("localhost");
-        verticaDatasourceParamDTO.setPort(5433);
+        verticaDatasourceParamDTO.setHost("localhost:5433");
         verticaDatasourceParamDTO.setDatabase("default");
         verticaDatasourceParamDTO.setOther(props);
         try (MockedStatic<PasswordUtils> mockedStaticPasswordUtils = Mockito.mockStatic(PasswordUtils.class)) {

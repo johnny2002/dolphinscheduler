@@ -59,10 +59,9 @@ class DataSourceUtilsTest {
     @Test
     void testBuildConnectionParams() {
         HanaDataSourceParamDTO hanaDataSourceParamDTO = new HanaDataSourceParamDTO();
-        hanaDataSourceParamDTO.setHost("localhost");
+        hanaDataSourceParamDTO.setHost("localhost:30015");
         hanaDataSourceParamDTO.setDatabase("default");
         hanaDataSourceParamDTO.setUserName("root");
-        hanaDataSourceParamDTO.setPort(30015);
         hanaDataSourceParamDTO.setPassword("123456");
 
         try (
@@ -79,10 +78,9 @@ class DataSourceUtilsTest {
     @Test
     void testBuildConnectionParams2() {
         HanaDataSourceParamDTO hanaDatasourceParamDTO = new HanaDataSourceParamDTO();
-        hanaDatasourceParamDTO.setHost("localhost");
+        hanaDatasourceParamDTO.setHost("localhost:30015");
         hanaDatasourceParamDTO.setDatabase("default");
         hanaDatasourceParamDTO.setUserName("root");
-        hanaDatasourceParamDTO.setPort(30015);
         hanaDatasourceParamDTO.setPassword("123456");
         ConnectionParam connectionParam =
                 DataSourceUtils.buildConnectionParams(DbType.HANA, JSONUtils.toJsonString(hanaDatasourceParamDTO));

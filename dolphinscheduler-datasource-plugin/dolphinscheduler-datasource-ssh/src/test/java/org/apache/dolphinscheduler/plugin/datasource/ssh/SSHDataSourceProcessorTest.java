@@ -75,8 +75,7 @@ public class SSHDataSourceProcessorTest {
                 (SSHDataSourceParamDTO) sshDataSourceProcessor.createDatasourceParamDTO(connectJson);
         Assertions.assertEquals("lucky", sshDataSourceParamDTO.getUserName());
         Assertions.assertEquals("123456", sshDataSourceParamDTO.getPassword());
-        Assertions.assertEquals("dolphinscheduler.com", sshDataSourceParamDTO.getHost());
-        Assertions.assertEquals(22, sshDataSourceParamDTO.getPort());
+        Assertions.assertEquals("dolphinscheduler.com:22", sshDataSourceParamDTO.getHost());
         Assertions.assertEquals("ssh-rsa AAAAB", sshDataSourceParamDTO.getPublicKey());
     }
 

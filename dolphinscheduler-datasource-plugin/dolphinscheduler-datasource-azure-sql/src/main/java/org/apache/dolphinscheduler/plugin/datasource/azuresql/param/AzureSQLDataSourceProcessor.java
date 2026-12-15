@@ -69,14 +69,13 @@ public class AzureSQLDataSourceProcessor extends AbstractDataSourceProcessor {
     public BaseDataSourceParamDTO createDatasourceParamDTO(String connectionJson) {
         AzureSQLConnectionParam connectionParams = (AzureSQLConnectionParam) createConnectionParams(connectionJson);
         String[] hostSeperator = connectionParams.getAddress().split(Constants.DOUBLE_SLASH);
-        String[] hostPortArray = hostSeperator[hostSeperator.length - 1].split(Constants.COMMA);
+        String hostPortArray = hostSeperator[hostSeperator.length - 1];
 
         AzureSQLDataSourceParamDTO azureSQLDatasourceParamDTO = new AzureSQLDataSourceParamDTO();
         azureSQLDatasourceParamDTO.setDatabase(connectionParams.getDatabase());
         azureSQLDatasourceParamDTO.setUserName(connectionParams.getUser());
         azureSQLDatasourceParamDTO.setOther(connectionParams.getOther());
-        azureSQLDatasourceParamDTO.setPort(Integer.parseInt(hostPortArray[0].split(Constants.COLON)[1]));
-        azureSQLDatasourceParamDTO.setHost(hostPortArray[0].split(Constants.COLON)[0]);
+        azureSQLDatasourceParamDTO.setHost(hostPortArray);
         azureSQLDatasourceParamDTO.setMode(connectionParams.getMode());
         switch (azureSQLDatasourceParamDTO.getMode()) {
             case AD_MSI:
@@ -102,9 +101,7 @@ public class AzureSQLDataSourceProcessor extends AbstractDataSourceProcessor {
             return createTokenConnectionParams(azureSQLParam);
         }
 
-        String address =
-                String.format("%s%s:%s", DataSourceConstants.JDBC_SQLSERVER, azureSQLParam.getHost(),
-                        azureSQLParam.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_SQLSERVER, azureSQLParam.getHost());
         String jdbcUrl = address + ";databaseName=" + azureSQLParam.getDatabase();
         AzureSQLConnectionParam azureSQLConnectionParam = new AzureSQLConnectionParam();
         azureSQLConnectionParam.setAddress(address);
@@ -170,9 +167,7 @@ public class AzureSQLDataSourceProcessor extends AbstractDataSourceProcessor {
     }
 
     private AzureSQLConnectionParam createTokenConnectionParams(AzureSQLDataSourceParamDTO azureSQLParam) {
-        String address =
-                String.format("%s%s:%s", DataSourceConstants.JDBC_SQLSERVER, azureSQLParam.getHost(),
-                        azureSQLParam.getPort());
+        String address = String.format("%s%s", DataSourceConstants.JDBC_SQLSERVER, azureSQLParam.getHost());
         AzureSQLConnectionParam azureSQLConnectionParam = new AzureSQLConnectionParam();
         azureSQLConnectionParam.setMode(azureSQLParam.getMode());
         azureSQLConnectionParam.setAddress(address);
